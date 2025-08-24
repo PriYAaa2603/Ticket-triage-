@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - IT Ticketing System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <h1>IT Ticketing System</h1>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Dashboard</a></li>
+                        <li><a href="#" id="ticketsLink">My Tickets</a></li>
+                        <li id="adminNav" style="display: none;">
+                            <a href="#">Admin</a>
+                            <ul class="dropdown">
+                                <li><a href="#">Users</a></li>
+                                <li><a href="#">Reports</a></li>
+                                <li><a href="#">Settings</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#" id="profileLink">Profile</a></li>
+                        <li><a href="#" id="logoutBtn">Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="welcome-section">
+                <h2>Welcome, <span id="userName">User</span>!</h2>
+                <p id="roleGreeting">You are logged in as <span id="userRole">User</span></p>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Open Tickets</h3>
+                    <p id="openTickets">0</p>
+                </div>
+                <div class="card">
+                    <h3>In Progress</h3>
+                    <p id="inProgressTickets">0</p>
+                </div>
+                <div class="card">
+                    <h3>Resolved</h3>
+                    <p id="resolvedTickets">0</p>
+                </div>
+            </div>
+
+            <div class="recent-tickets">
+                <div class="section-header">
+                    <h3>Recent Tickets</h3>
+                    <button id="newTicketBtn" class="btn btn-primary"><i class="fas fa-plus"></i> New Ticket</button>
+                </div>
+                <div class="tickets-list" id="ticketsList">
+                    <p class="no-tickets">No recent tickets found.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Ticket Modal -->
+    <div id="newTicketModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Ticket</h2>
+            <form id="ticketForm">
+                <div class="form-group">
+                    <label for="ticketTitle">Title *</label>
+                    <input type="text" id="ticketTitle" name="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ticketDescription">Description *</label>
+                    <textarea id="ticketDescription" name="description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ticketCategory">Category *</label>
+                    <select id="ticketCategory" name="category" required>
+                        <option value="Bug">Bug</option>
+                        <option value="Feature Request">Feature Request</option>
+                        <option value="Technical Issue">Technical Issue</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ticketPriority">Priority *</label>
+                    <select id="ticketPriority" name="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate" name="dueDate">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" id="cancelTicketBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 IT Ticketing System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('newTicketModal');
+        const btn = document.getElementById('newTicketBtn');
+        const span = document.getElementsByClassName('close')[0];
+        const cancelBtn = document.getElementById('cancelTicketBtn');
+
+        btn.onclick = function() {
+            modal.style.display = 'block';
+        }
+
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        cancelBtn.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

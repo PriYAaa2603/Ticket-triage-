@@ -323,4 +323,3 @@ Support this project by becoming a sponsor. Your logo will show up here with a l
 [34]: https://github.com/uvdesk/community-skeleton/wiki/Docker-Persistent-Container
 [35]: https://www.uvdesk.com/en/blog/marketing-module/
 [36]: https://www.uvdesk.com/en/how-to-integrate-microsoft-app-to-your-opensource-uvdesk/
-
